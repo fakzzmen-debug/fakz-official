@@ -1,0 +1,13 @@
+{
+  "name": "xersmusic-vercel",
+  "version": "1.0.0",
+  "description": "Website XersMusic di Vercel (static + Serverless Functions) — rating/ulasan via Upstash Redis & bot Telegram via webhook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "devDependencies": {
+    "vercel": "^37.0.0"
+  }
+}

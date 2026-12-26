@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111820">
+<meta name="description" content="XersMusic by Fakz Official — music player dengan Liquid Glass UI, lyrics, playlist, downloads, music recognition, Listen Together, dan banyak lagi.">
+<title>XersMusic — Official Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101820;--bg2:#151e29;--glass:rgba(208,231,246,.105);--glass2:rgba(225,239,250,.16);--line:rgba(222,239,251,.2);--text:#edf5fb;--muted:#aebdca;--blue:#9bdcff;--blue2:#5ab8ed;--deep:#123e58;--shadow:0 24px 70px #02060c88}
+*{box-sizing:border-box;min-width:0}img{max-width:100%;height:auto}figure{margin:0}html{scroll-behavior:smooth;scroll-padding-top:92px;width:100%;max-width:100%;overflow-x:clip}body{margin:0;width:100%;max-width:100%;overflow-x:clip;background:radial-gradient(ellipse at 8% 8%,#536e7e55,transparent 35%),radial-gradient(ellipse at 88% 38%,#4b536e55,transparent 36%),linear-gradient(135deg,#111a23,#1c2632 48%,#141b27);color:var(--text);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(120deg,#ffffff04,transparent 35%,#a5dfff05 70%,transparent)}
+a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1180px,calc(100% - 42px));max-width:100%;margin-left:auto;margin-right:auto}
+.glass{background:linear-gradient(145deg,rgba(229,244,255,.17),rgba(180,208,231,.055));border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff24,0 16px 45px #03081038;backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%)}
+.nav{position:fixed;z-index:100;top:14px;left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 28px));height:66px;padding:0 22px;border-radius:22px;display:flex;align-items:center;justify-content:space-between}
+.brand{font:700 23px "Space Grotesk";letter-spacing:-1.2px;text-shadow:0 2px 18px #8bd8ff35}.brand span{color:#a7ddff}.brand small{display:block;font:700 8px "DM Sans";letter-spacing:2.3px;color:#b6c9d8;margin-top:-2px}
+.navlinks{display:flex;gap:25px;align-items:center;font-size:12px;color:#d0dce6}.navlinks a:hover{color:#a8e1ff}.nav-download{padding:11px 16px;border-radius:13px;background:linear-gradient(130deg,#c3eaff,#75bde9);color:#152432;font-weight:800;box-shadow:0 8px 24px #6bbde944}.menu{display:none;background:none;border:0;color:white;font-size:24px}
+.hero{min-height:850px;padding:145px 0 85px;display:grid;grid-template-columns:.9fr 1.1fr;gap:25px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border-radius:30px;color:#c9edff;font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+.spark{width:7px;height:7px;border-radius:50%;background:#a9e5ff;box-shadow:0 0 14px #8bd8ff}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif}h1{font-size:clamp(55px,7.2vw,91px);line-height:.96;letter-spacing:-6px;margin:24px 0 22px}h1 span{background:linear-gradient(110deg,#fff 5%,#c1eaff 45%,#79b9f5 85%);color:transparent;background-clip:text}
+.lead{max-width:520px;color:#c0ccd7;font-size:15px;line-height:1.9}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 20px;border-radius:15px;font-size:12px;font-weight:800;transition:.25s}.btn:hover{transform:translateY(-4px);filter:brightness(1.08)}.btn.primary{background:linear-gradient(135deg,#c3eaff,#78c5f1);color:#142431;box-shadow:0 12px 32px #5cb6e944}.btn.secondary{color:#e7f4fc;border:1px solid var(--line);background:#ffffff0b;backdrop-filter:blur(14px)}
+.meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px;color:#9fb0bf;font-size:10px}.meta span:before{content:none;display:none}
+.hero-stage{height:590px;position:relative;max-width:100%;overflow:clip;perspective:1400px;transform-style:preserve-3d}.hero-orb{position:absolute;width:360px;height:360px;border-radius:50%;background:#8acfff2b;filter:blur(80px);top:20%;left:28%}
+.phone{position:absolute;width:43%;max-width:240px;padding:7px;border-radius:34px;background:linear-gradient(145deg,#f1f6ff99,#687b9180 28%,#111927 65%,#c2d4e6aa);border:1px solid #dcecff70;box-shadow:0 28px 60px #030710aa,inset 0 1px 3px #fff9;transform-style:preserve-3d;transition:transform .3s ease}
+.phone img{width:100%;display:block;border-radius:27px}.phone.home{left:1%;top:19%;transform:rotateY(17deg) rotateZ(-7deg) translateZ(-25px)}.phone.player{left:30%;top:3%;width:46%;max-width:260px;z-index:3;transform:rotateY(-2deg) rotateZ(1deg) translateZ(65px)}.phone.lyrics{right:0;top:19%;transform:rotateY(-18deg) rotateZ(7deg) translateZ(-20px)}
+.hero-stage:hover .phone.home{transform:rotateY(22deg) rotateZ(-8deg) translate3d(-8px,-5px,-25px)}.hero-stage:hover .phone.player{transform:rotateY(-4deg) rotateZ(1deg) translate3d(0,-12px,85px)}.hero-stage:hover .phone.lyrics{transform:rotateY(-22deg) rotateZ(8deg) translate3d(8px,-5px,-20px)}
+.stage-label{position:absolute;z-index:5;bottom:2%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:11px 17px;border-radius:40px;color:#d9f2ff;font-size:10px;letter-spacing:1.5px}
+.section{padding:100px 0}.head{text-align:center;max-width:730px;margin:0 auto 48px}.kicker{color:#a8e1ff;font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}.head h2,.copy h2{font-size:clamp(34px,5vw,53px);letter-spacing:-2.8px;line-height:1.05;margin:13px 0}.head p,.copy>p{color:#b4c2cf;line-height:1.85;font-size:13px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{padding:25px;border-radius:22px;min-height:205px;transition:transform .25s,border-color .25s;transform-style:preserve-3d}.feature:hover{transform:translateY(-7px) rotateX(2deg);border-color:#c3eaff77}.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#c4eaff35,#9bbce51c);border:1px solid #d5efff32;font-size:20px;margin-bottom:17px;box-shadow:inset 0 1px 0 #fff5}.feature h3{font-size:16px;margin:0 0 9px}.feature p{font-size:12px;line-height:1.75;color:#b1bfcd;margin:0}
+.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:center}.copy h2{margin-top:13px}.copy>p{font-size:14px}.checks{display:grid;gap:15px;margin-top:25px}.check{display:flex;gap:13px;align-items:flex-start}.checkmark{width:25px;height:25px;flex:0 0 25px;border-radius:50%;display:grid;place-items:center;background:#a5e0ff20;color:#c6eeff;border:1px solid #b7e8ff30}.check strong{font-size:12px;display:block;margin:2px 0 4px}.check small{color:#aebdca;font-size:11px;line-height:1.65}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:center;perspective:1000px}.shot{padding:6px;border-radius:24px;cursor:pointer;transition:.3s;transform-style:preserve-3d}.shot:nth-child(2){transform:translateY(-22px)}.shot:nth-child(3){transform:translateY(12px)}.shot:hover{transform:translateY(-9px) rotateY(-4deg) scale(1.025)}.shot img{width:100%;display:block;border-radius:19px}.shot figcaption{text-align:center;color:#c4d3df;font-size:10px;padding:11px 2px 5px}
+.poster-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:center}.poster-image{max-width:340px;margin:auto;padding:7px;border-radius:26px;transform:rotateY(9deg) rotateZ(-2deg);box-shadow:0 28px 60px #03071088}.poster-image img{width:100%;display:block;border-radius:20px}.poster-steps{display:grid;gap:13px}.step{padding:18px 20px;border-radius:18px}.step b{font:700 11px "Space Grotesk";color:#c4eaff;letter-spacing:1.3px}.step h3{font-size:15px;margin:8px 0 5px}.step p{font-size:11px;line-height:1.7;color:#b2c0cd;margin:0}
+.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.detail{padding:22px;border-radius:18px}.detail .num{font:700 10px "Space Grotesk";letter-spacing:1.5px;color:#a6e1ff;margin-bottom:11px}.detail h3{font-size:15px;margin:0 0 7px}.detail p{font-size:11px;color:#b1bfcd;line-height:1.75;margin:0}
+.callout{margin-top:22px;padding:17px 19px;border-radius:15px;color:#b9cbd9;font-size:11px;line-height:1.8}.callout strong{color:#e6f6ff}
+.download-panel{text-align:center;padding:60px 25px;border-radius:30px;position:relative;overflow:hidden}.download-panel:before{content:"";position:absolute;width:400px;height:200px;left:50%;top:-130px;transform:translateX(-50%);background:#8dd7ff66;filter:blur(80px)}.download-panel>*{position:relative}.download-panel h2{font-size:clamp(36px,5vw,54px);letter-spacing:-2.5px;margin:15px 0}.download-panel p{max-width:590px;margin:0 auto 25px;color:#b7c6d3;font-size:13px;line-height:1.8}.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:20px}.pill{padding:8px 12px;border:1px solid var(--line);border-radius:30px;background:#ffffff0b;color:#c2d2df;font-size:10px}
+footer{padding:34px 0 45px;border-top:1px solid #d9efff1c;color:#96a8b8;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot strong{color:#eef8ff}.social{color:#b8e8ff}
+.modal{display:none;position:fixed;inset:0;z-index:200;background:#050a10eF;backdrop-filter:blur(15px);align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal img{max-height:88vh;max-width:min(90vw,430px);border-radius:20px;box-shadow:0 20px 70px #000}.modal button{position:absolute;top:22px;right:22px;border:1px solid #ffffff44;border-radius:50%;width:44px;height:44px;background:#ffffff1a;color:white;font-size:23px}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s ease}.reveal.visible{opacity:1;transform:none}
+.rating-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:start}
+.rating-summary{padding:28px;border-radius:22px;text-align:center}.rating-summary .avg{font:800 54px "Space Grotesk";letter-spacing:-2px;color:#eaf6ff}.rating-summary .count{color:#a9bbc9;font-size:11px;margin-top:4px}.rating-summary .stars-display{margin:10px 0;font-size:20px;letter-spacing:2px;color:#9bdcff}
+.star-picker{display:flex;gap:6px;justify-content:center;margin:14px 0 4px}.star-btn{background:none;border:0;font-size:30px;cursor:pointer;color:#3c4a57;transition:.15s;line-height:1}.star-btn.active,.star-btn:hover{color:#9bdcff;transform:scale(1.08)}.rate-hint{font-size:10px;color:#93a4b2;margin-top:2px}
+.review-form{padding:24px;border-radius:20px;margin-top:18px}.review-form label{display:block;font-size:11px;color:#b9c8d4;margin:14px 0 6px;font-weight:700;letter-spacing:.4px}.review-form input,.review-form textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#ffffff0c;color:var(--text);font:inherit;font-size:13px;resize:vertical}.review-form textarea{min-height:90px}.review-form input:focus,.review-form textarea:focus{outline:2px solid #9bdcff55}
+.review-submit{margin-top:16px;width:100%;border:0;cursor:pointer}.form-msg{margin-top:12px;font-size:11px;line-height:1.6;padding:11px 13px;border-radius:12px;display:none}.form-msg.show{display:block}.form-msg.ok{background:#9bdcff1f;color:#c7ecff;border:1px solid #9bdcff40}.form-msg.err{background:#ff8a8a1f;color:#ffc3c3;border:1px solid #ff8a8a40}
+.review-list{display:grid;gap:12px;max-height:620px;overflow-y:auto;padding-right:4px}.review-item{padding:18px 20px;border-radius:16px}.review-item .r-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.review-item .r-user{font-weight:700;font-size:13px;color:#eaf4fb}.review-item .r-stars{color:#9bdcff;font-size:14px;letter-spacing:2px;white-space:nowrap}.review-item .r-date{font-size:10px;color:#8ea0ae;margin-top:3px}.review-item p{font-size:12px;color:#c2cfda;line-height:1.7;margin:9px 0 0}
+.review-empty{padding:22px;text-align:center;color:#99abb9;font-size:12px;border-radius:16px}
+@media(max-width:900px){.rating-wrap{grid-template-columns:1fr}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:130px}.hero-copy{text-align:center}.lead{margin:auto}.actions,.meta{justify-content:center}.actions{width:100%;gap:9px}.actions .btn{flex:1 1 100%;width:100%;max-width:100%}.hero-stage{max-width:680px;width:100%;margin:auto}.split{grid-template-columns:1fr;gap:35px}.copy{text-align:center}.checks{text-align:left;max-width:560px;margin:25px auto}.poster-grid{grid-template-columns:.75fr 1.25fr}.feature-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.wrap{width:calc(100% - 30px);max-width:calc(100% - 30px)}.nav{height:59px;padding:0 15px}.brand{font-size:20px}.navlinks{display:none;position:absolute;top:67px;left:0;right:0;padding:19px;border-radius:18px;flex-direction:column;gap:18px;background:#1a2632f5;border:1px solid var(--line)}.navlinks.open{display:flex}.nav-download{text-align:center;width:100%}.menu{display:block}.hero{min-height:auto;padding:115px 0 45px;gap:5px}h1{font-size:60px;letter-spacing:-4px}.lead{font-size:13px}.hero-stage{height:390px;width:100%;overflow:clip}.phone{width:39%;max-width:39%;padding:5px;border-radius:25px}.phone img{border-radius:19px}.phone.home,.phone.lyrics{top:18%}.phone.player{width:42%;max-width:42%;top:4%;left:29%}.stage-label{bottom:0;max-width:94%;overflow:hidden;text-overflow:ellipsis;font-size:8px}.section{padding:70px 0}.feature-grid{grid-template-columns:minmax(0,1fr)}.feature{min-height:0}.gallery{gap:7px;min-width:0}.gallery>*{min-width:0;max-width:100%}.shot{padding:4px;border-radius:15px}.shot img{border-radius:11px}.shot figcaption{font-size:8px}.poster-grid{grid-template-columns:1fr}.poster-image{max-width:230px}.detail-grid{grid-template-columns:1fr}.foot{flex-direction:column;text-align:center}.head{margin-bottom:33px}}
+@media(max-width:600px){
+  .nav{left:15px;right:15px;transform:none;width:auto;max-width:calc(100% - 30px)}
+  .hero,.section,.wrap,main,footer{max-width:100%;min-width:0}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-copy{min-width:0}
+  h1{overflow-wrap:anywhere}
+  .lead{max-width:100%;padding:0 3px}
+  .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .poster-grid{grid-template-columns:minmax(0,1fr)}
+  .detail-grid{grid-template-columns:minmax(0,1fr)}
+  .download-panel{padding:42px 16px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav glass">
+ <a class="brand" href="#top">Xers<span>Music</span><small>BY FAKZ OFFICIAL</small></a>
+ <div class="navlinks" id="navlinks"><a href="#fitur">Fitur</a><a href="#tampilan">Tampilan</a><a href="#poster">Buat Poster</a><a href="#detail">Detail</a><a href="#ulasan">Ulasan</a><a class="nav-download" href="#download">Download APK ↗</a></div>
+ <button class="menu" id="menu" aria-label="Buka navigasi">☰</button>
+</nav>
+
+<main id="top">
+<section class="hero wrap">
+ <div class="hero-copy reveal">
+  <div class="eyebrow glass"><i class="spark"></i> Official music experience</div>
+  <h1>Music feels<br><span>different.</span></h1>
+  <p class="lead">Temukan pengalaman mendengarkan musik dengan antarmuka Liquid Glass, artwork yang imersif, lirik, koleksi personal, dan kontrol pemutar yang fleksibel. Dibangun untuk membuat setiap sesi mendengarkan terasa lebih personal.</p>
+  <div class="actions"><a class="btn primary" href="#download">↓ &nbsp; Download XersMusic</a><a class="btn secondary glass" href="#fitur">Jelajahi fitur ↘</a></div>
+  <div class="meta"><span>By Fakz Official</span><span>Android 7+</span><span>App version 1.0.0*</span></div>
+ </div>
+ <div class="hero-stage reveal" id="heroStage">
+  <div class="hero-orb"></div>
+  <div class="phone home"><img src="assets/home.jpg" alt="Screenshot asli halaman Beranda XersMusic"></div>
+  <div class="phone player"><img src="assets/player.jpg" alt="Screenshot asli pemutar musik XersMusic"></div>
+  <div class="phone lyrics"><img src="assets/lyrics.jpg" alt="Screenshot asli tampilan lirik XersMusic"></div>
+  <div class="stage-label glass">LIQUID GLASS · IMMERSIVE PLAYER · PERSONAL LIBRARY</div>
+ </div>
+</section>
+
+<section class="section" id="fitur"><div class="wrap">
+ <div class="head reveal"><div class="kicker">Inside XersMusic</div><h2>Semua tentang pengalaman musik.</h2><p>Fitur berikut dirangkum dari dokumentasi dan source code ZIP XersMusic yang kamu berikan. Ketersediaannya dapat berbeda menurut platform dan layanan yang terhubung.</p></div>
+ <div class="feature-grid">
+  <article class="feature glass reveal"><div class="icon">♫</div><h3>YouTube Music Playback</h3><p>Putar musik dari katalog YouTube Music, dengan dukungan penggunaan saat login maupun tanpa login. Koneksi internet diperlukan untuk streaming.</p></article>
+  <article class="feature glass reveal"><div class="icon">▤</div><h3>Personal Music Library</h3><p>Kelola Songs, Artists, Albums, Playlists, Liked Songs, Downloaded Songs, podcast, dan koleksi pribadi dari area Library.</p></article>
+  <article class="feature glass reveal"><div class="icon">⌕</div><h3>Powerful Search</h3><p>Cari lagu, artis, album, video, playlist komunitas, playlist pilihan, serta telusuri koleksi sendiri dan hasil online.</p></article>
+  <article class="feature glass reveal"><div class="icon">♡</div><h3>Likes & Playlists</h3><p>Simpan lagu yang disukai, buat dan edit playlist, tambah lagu ke antrean, putar berikutnya, bagikan, atau mulai radio dari lagu.</p></article>
+  <article class="feature glass reveal"><div class="icon">⇩</div><h3>Downloads & Offline</h3><p>Unduh lagu untuk didengarkan offline, kelola antrean unduhan, jeda atau lanjutkan semua unduhan, dan tentukan lokasi penyimpanan.</p></article>
+  <article class="feature glass reveal"><div class="icon">♫</div><h3>Lyrics & Translation</h3><p>Lirik dengan terjemahan dan romanisasi. Tampilan mendukung sinkronisasi baris, suku kata, gulir otomatis, dan pencarian lirik.</p></article>
+  <article class="feature glass reveal"><div class="icon">◉</div><h3>Shazam Music Recognition</h3><p>Kenali lagu yang sedang terdengar melalui integrasi pengenalan musik Shazam, lalu temukan lagunya di XersMusic.</p></article>
+  <article class="feature glass reveal"><div class="icon">◎</div><h3>Listen Together</h3><p>Dengarkan musik bersama orang lain secara online dan real-time. Ada peserta, host, sinkronisasi pemutaran, serta saran lagu ke antrean room.</p></article>
+  <article class="feature glass reveal"><div class="icon">▣</div><h3>Audio Casting</h3><p>Cast ke Google Cast, F-Cast, speaker SONOS, dan perangkat DLNA. Dukungan DLNA tersedia pada Android dan desktop.</p></article>
+  <article class="feature glass reveal"><div class="icon">▻</div><h3>Music Video</h3><p>Dukungan pemutaran video musik di Android dan desktop, termasuk pengaturan kualitas dan resolusi video.</p></article>
+  <article class="feature glass reveal"><div class="icon">◷</div><h3>Listening History</h3><p>Lihat riwayat pemutaran, cari histori, jeda pencatatan, dan buat playlist otomatis untuk lagu teratas mingguan maupun bulanan.</p></article>
+  <article class="feature glass reveal"><div class="icon">☾</div><h3>Sleep Timer</h3><p>Atur musik berhenti setelah durasi tertentu, pada akhir lagu saat ini, atau setelah playlist selesai. Ada opsi fade-out pada menit terakhir.</p></article>
+ </div>
+</div></section>
+
+<section class="section" id="tampilan"><div class="wrap split">
+ <div class="copy reveal"><div class="kicker">The interface</div><h2>Liquid Glass, built around your music.</h2><p>Identitas visual XersMusic menggabungkan permukaan transparan, blur, highlight lembut, bentuk kapsul, dan lapisan kedalaman. Screenshot di samping adalah tangkapan layar aplikasi yang kamu kirim, bukan gambar aplikasi lain.</p>
+  <div class="checks">
+   <div class="check"><span class="checkmark">✓</span><div><strong>Home & Speed dial</strong><small>Greeting card, tombol Dukungan & Saran, Buat Poster, pilihan mood, Speed dial, dan navigasi Beranda, Cari, Koleksi, Riwayat.</small></div></div>
+   <div class="check"><span class="checkmark">✓</span><div><strong>Now Playing</strong><small>Artwork besar, judul dan artis, tombol suka dan bagikan, seek bar, durasi, previous, play/pause, next, antrean, shuffle, repeat, dan opsi player.</small></div></div>
+   <div class="check"><span class="checkmark">✓</span><div><strong>Lyrics screen</strong><small>Tampilan lirik imersif di atas latar artwork, dengan kontrol pemutaran tetap mudah dijangkau.</small></div></div>
+   <div class="check"><span class="checkmark">✓</span><div><strong>History & Library</strong><small>Akses cepat ke histori dan kategori koleksi agar musik yang pernah didengar atau disimpan mudah ditemukan kembali.</small></div></div>
+  </div>
+ </div>
+ <div class="gallery reveal">
+  <figure class="shot glass" data-image="assets/home.jpg"><img src="assets/home.jpg" alt="XersMusic Home"><figcaption>01 · Home</figcaption></figure>
+  <figure class="shot glass" data-image="assets/player.jpg"><img src="assets/player.jpg" alt="XersMusic Player"><figcaption>02 · Now Playing</figcaption></figure>
+  <figure class="shot glass" data-image="assets/lyrics.jpg"><img src="assets/lyrics.jpg" alt="XersMusic Lyrics"><figcaption>03 · Lyrics</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="section" id="poster"><div class="wrap">
+ <div class="head reveal"><div class="kicker">Create & share</div><h2>Buat poster musik sendiri.</h2><p>Fitur poster XersMusic memungkinkan kamu menyusun pilihan lagu dan membuat poster visual untuk dibagikan.</p></div>
+ <div class="poster-grid">
+  <div class="poster-image glass reveal"><img src="assets/poster-maker.jpg" alt="Screenshot asli fitur Buat Poster XersMusic"></div>
+  <div class="poster-steps">
+   <article class="step glass reveal"><b>STEP 01</b><h3>Pilih gaya poster</h3><p>Pilih antara Kartu lagu atau Foto sendiri. Untuk gaya Foto sendiri, pilih gambar dari galeri atau ganti foto yang sudah dipilih.</p></article>
+   <article class="step glass reveal"><b>STEP 02</b><h3>Pilih hingga 5 lagu</h3><p>Cari lagu berdasarkan judul atau penyanyi, lihat hasil pencarian, lalu pilih lagu yang ingin dimasukkan ke poster.</p></article>
+   <article class="step glass reveal"><b>STEP 03</b><h3>Buat dan simpan poster</h3><p>Proses pembuatan poster menggunakan layanan pembuat poster. Hasil dapat disimpan ke Galeri pada perangkat Android 10 atau lebih baru.</p></article>
+   <article class="step glass reveal"><b>IMPORTANT · PRIVACY</b><h3>Ketahui cara foto diproses</h3><p>Jika memilih foto sendiri, gambar diunggah ke Catbox Litterbox. Siapa pun yang memiliki tautan dapat membukanya dan file dijadwalkan terhapus setelah 1 jam. Batas pembuatan: 2 poster per 24 jam.</p></article>
+  </div>
+ </div>
+</div></section>
+
+<section class="section" id="detail"><div class="wrap">
+ <div class="head reveal"><div class="kicker">Small details matter</div><h2>Kontrol lebih dalam.</h2><p>Pengaturan dan integrasi tambahan yang disebutkan atau terlihat pada source project.</p></div>
+ <div class="detail-grid">
+  <article class="detail glass reveal"><div class="num">01 / SOUND</div><h3>Audio quality & playback</h3><p>Pilihan kualitas audio otomatis, tinggi, dan rendah; antrean persisten saat aplikasi dibuka kembali; otomatis memuat lagu serupa; skip silence; normalisasi audio; serta opsi melewati lagu berikutnya jika terjadi error.</p></article>
+  <article class="detail glass reveal"><div class="num">02 / VIDEO & CACHE</div><h3>Video resolution & cache</h3><p>Pilih resolusi video musik, atur kualitas default, kelola cache video, cache lagu, dan cache gambar. Lokasi cache lagu dapat memakai penyimpanan internal, folder media bersama, atau folder khusus.</p></article>
+  <article class="detail glass reveal"><div class="num">03 / ARTWORK</div><h3>Animated artwork & Canvas</h3><p>Canvas dari Apple Music, Spotify, dan YouTube Music jika tersedia. Sampul animasi Apple Music memiliki pilihan kualitas 360p, 720p, 1080p, atau asli.</p></article>
+  <article class="detail glass reveal"><div class="num">04 / APPEARANCE</div><h3>Player personalization</h3><p>Berbagai gaya player, thumbnail, miniplayer, dan background; pilihan font khusus dan ikon aplikasi; serta mode tema dan opsi hitam pekat.</p></article>
+  <article class="detail glass reveal"><div class="num">05 / FILTERS</div><h3>Content filters</h3><p>Filter untuk konten AI-generated, explicit-only, dan SFW-only. Pilihan filter membantu mengatur jenis konten yang ingin ditampilkan atau diputar.</p></article>
+  <article class="detail glass reveal"><div class="num">06 / SCROBBLING</div><h3>Discord, Last.fm & ListenBrainz</h3><p>Discord Rich Presence untuk aktivitas musik, serta scrobbling ke Last.fm dan ListenBrainz untuk mencatat aktivitas mendengarkan.</p></article>
+  <article class="detail glass reveal"><div class="num">07 / IMPORT & BACKUP</div><h3>Playlist migration</h3><p>Impor backup dan playlist dari lebih dari 30 klien lain serta 6 layanan yang didukung. Berguna saat memindahkan koleksi musik.</p></article>
+  <article class="detail glass reveal"><div class="num">08 / LANGUAGE</div><h3>Translations</h3><p>Antarmuka tersedia dalam lebih dari 15 bahasa. Source ZIP juga memuat resource bahasa Indonesia untuk label dan menu aplikasi.</p></article>
+  <article class="detail glass reveal"><div class="num">09 / HISTORY</div><h3>History controls</h3><p>Jeda riwayat pemutaran, pencarian histori, dan opsi membuat playlist lagu teratas mingguan serta bulanan secara otomatis.</p></article>
+  <article class="detail glass reveal"><div class="num">10 / PLAYLIST ART</div><h3>Custom playlist covers</h3><p>Ubah sampul playlist secara lokal hanya di XersMusic atau sinkronkan dengan YouTube Music jika akun memenuhi persyaratan layanan.</p></article>
+  <article class="detail glass reveal"><div class="num">11 / APP EXPERIENCE</div><h3>Ad-free & background playback</h3><p>Project mencantumkan pengalaman tanpa iklan dan dukungan pemutaran musik di latar belakang.</p></article>
+  <article class="detail glass reveal"><div class="num">12 / PLATFORMS</div><h3>Multi-platform project</h3><p>README proyek menyebut Android 7+, iOS 15+, Windows 10+, macOS 15+, dan Linux. Website ini menonjolkan versi Android XersMusic.</p></article>
+ </div>
+ <div class="callout glass reveal"><strong>Catatan penting:</strong> XersMusic adalah klien pihak ketiga untuk YouTube Music, bukan pemilik katalog musik atau layanan resmi Google/YouTube. Akses, fitur, dan ketersediaan konten bergantung pada layanan pihak ketiga, wilayah, koneksi, login, perangkat, dan versi build. Penggunaan klien pihak ketiga dapat memiliki implikasi terhadap ketentuan layanan YouTube. Pastikan pengguna memahami hal tersebut.</div>
+</div></section>
+
+<section class="section" id="ulasan"><div class="wrap">
+ <div class="head reveal"><div class="kicker">What users say</div><h2>Rating & ulasan pengguna.</h2><p>Kasih bintang dan ulasan kamu tentang XersMusic. Setiap orang hanya bisa mengirim 1 rating & ulasan.</p></div>
+ <div class="rating-wrap">
+  <div>
+   <div class="rating-summary glass reveal">
+    <div class="avg" id="avgRating">0.0</div>
+    <div class="stars-display" id="avgStars">☆☆☆☆☆</div>
+    <div class="count" id="ratingCount">Belum ada ulasan</div>
+   </div>
+   <form class="review-form glass reveal" id="reviewForm">
+    <label>Beri rating (0–5 bintang)</label>
+    <div class="star-picker" id="starPicker">
+     <button type="button" class="star-btn" data-value="1">★</button>
+     <button type="button" class="star-btn" data-value="2">★</button>
+     <button type="button" class="star-btn" data-value="3">★</button>
+     <button type="button" class="star-btn" data-value="4">★</button>
+     <button type="button" class="star-btn" data-value="5">★</button>
+    </div>
+    <div class="rate-hint" id="rateHint">Ketuk bintang untuk memilih nilai. Ketuk bintang yang sama lagi untuk mengatur ke 0.</div>
+    <label for="revUsername">Username</label>
+    <input type="text" id="revUsername" maxlength="40" placeholder="Nama kamu" required>
+    <label for="revText">Ulasan</label>
+    <textarea id="revText" maxlength="500" placeholder="Ceritakan pengalaman kamu memakai XersMusic..." required></textarea>
+    <button type="submit" class="btn primary review-submit" id="revSubmitBtn">Kirim Rating & Ulasan</button>
+    <div class="form-msg" id="formMsg"></div>
+   </form>
+  </div>
+  <div class="review-list reveal" id="reviewList">
+   <div class="review-empty glass">Memuat ulasan…</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="section" id="download"><div class="wrap">
+ <div class="download-panel glass reveal">
+  <div class="eyebrow glass"><i class="spark"></i> XersMusic for Android</div>
+  <h2>Put your world on play.</h2>
+  <p>Semua musik, koleksi, lirik, dan kontrol pemutaran dalam satu pengalaman. Download XersMusic dan temukan cara mendengarkan musik yang lebih personal.</p>
+  <a class="btn primary" id="downloadButton" href="#">↓ &nbsp; Download APK</a>
+  <div class="pills"><span class="pill">XersMusic</span><span class="pill">Version 1.0.0*</span><span class="pill">By Fakz Official</span><span class="pill">Android</span></div>
+  <p style="font-size:10px;margin-top:18px;color:#9eafbd">*Versi dan link download harus diperbarui sesuai rilis APK terbaru.</p>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+ <div><a class="brand" href="#top">Xers<span>Music</span><small>BY FAKZ OFFICIAL</small></a><div style="margin-top:10px">An independent music experience, made for your everyday soundtrack.</div></div>
+ <div style="text-align:right"><a class="social" href="https://whatsapp.com/channel/0029VbCGQrGLNSaD9IxGp90O" target="_blank" rel="noopener">WhatsApp Official Channel ↗</a><div style="margin-top:9px">© 2026 XersMusic · Fakz Official</div></div>
+</div></footer>
+
+<div class="modal" id="modal" aria-label="Pratinjau screenshot"><button id="closeModal" aria-label="Tutup">×</button><img id="modalImage" src="" alt="Screenshot XersMusic ukuran penuh"></div>
+<script>
+const nav=document.getElementById('navlinks');
+document.getElementById('menu').addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// Gentle 3D tilt on desktop; disable on touch devices.
+const stage=document.getElementById('heroStage');
+if(matchMedia('(pointer:fine)').matches){
+ stage.addEventListener('mousemove',e=>{const r=stage.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;stage.style.transform=`rotateX(${-y*3}deg) rotateY(${x*3}deg)`});
+ stage.addEventListener('mouseleave',()=>stage.style.transform='');
+}
+const modal=document.getElementById('modal'), modalImage=document.getElementById('modalImage');
+document.querySelectorAll('.shot').forEach(el=>el.addEventListener('click',()=>{modalImage.src=el.dataset.image;modal.classList.add('open')}));
+document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+// Link download APK diambil dari server (diupdate otomatis lewat bot Telegram /update).
+const dl=document.getElementById('downloadButton');
+fetch('/api/config').then(r=>r.json()).then(cfg=>{
+ if(cfg.downloadUrl){dl.href=cfg.downloadUrl;dl.target='_blank';dl.rel='noopener noreferrer'}
+}).catch(()=>{dl.href='#'});
+
+// ---------------- Rating & Ulasan ----------------
+(function(){
+ const STORAGE_KEY='xm_client_id';
+ const RATED_KEY='xm_has_rated';
+ function getClientId(){
+  let id=localStorage.getItem(STORAGE_KEY);
+  if(!id){
+   id=(crypto.randomUUID?crypto.randomUUID():'xm-'+Date.now()+'-'+Math.random().toString(16).slice(2));
+   localStorage.setItem(STORAGE_KEY,id);
+  }
+  return id;
+ }
+ const clientId=getClientId();
+ const starPicker=document.getElementById('starPicker');
+ const stars=[...starPicker.querySelectorAll('.star-btn')];
+ const form=document.getElementById('reviewForm');
+ const usernameInput=document.getElementById('revUsername');
+ const textInput=document.getElementById('revText');
+ const submitBtn=document.getElementById('revSubmitBtn');
+ const formMsg=document.getElementById('formMsg');
+ const reviewList=document.getElementById('reviewList');
+ const avgRatingEl=document.getElementById('avgRating');
+ const avgStarsEl=document.getElementById('avgStars');
+ const ratingCountEl=document.getElementById('ratingCount');
+ let currentRating=0;
+
+ function renderStars(container,value){
+  container.textContent='';
+  for(let i=1;i<=5;i++){
+   const span=document.createElement('span');
+   span.textContent=i<=Math.round(value)?'★':'☆';
+   container.appendChild(span);
+  }
+ }
+
+ function paintPicker(){
+  stars.forEach(btn=>{
+   const v=Number(btn.dataset.value);
+   btn.classList.toggle('active',v<=currentRating);
+  });
+ }
+
+ stars.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+   const v=Number(btn.dataset.value);
+   currentRating=(currentRating===v)?0:v;
+   paintPicker();
+  });
+ });
+
+ function showMsg(text,type){
+  formMsg.textContent=text;
+  formMsg.className='form-msg show '+type;
+ }
+
+ function escapeHtml(str){
+  const d=document.createElement('div');
+  d.textContent=str;
+  return d.innerHTML;
+ }
+
+ function timeAgo(iso){
+  const diff=Math.max(0,(Date.now()-new Date(iso).getTime())/1000);
+  if(diff<60)return 'Baru saja';
+  if(diff<3600)return Math.floor(diff/60)+' menit lalu';
+  if(diff<86400)return Math.floor(diff/3600)+' jam lalu';
+  return Math.floor(diff/86400)+' hari lalu';
+ }
+
+ function renderReviews(data){
+  const reviews=data.reviews||[];
+  avgRatingEl.textContent=(data.average||0).toFixed(1);
+  renderStars(avgStarsEl,data.average||0);
+  ratingCountEl.textContent=reviews.length?`${reviews.length} ulasan`:'Belum ada ulasan';
+  if(!reviews.length){
+   reviewList.innerHTML='<div class="review-empty glass">Belum ada ulasan. Jadilah yang pertama memberi rating!</div>';
+   return;
+  }
+  reviewList.innerHTML=reviews.map(r=>{
+   const starStr='★'.repeat(r.rating)+'☆'.repeat(5-r.rating);
+   return `<article class="review-item glass">
+    <div class="r-top"><span class="r-user">${escapeHtml(r.username)}</span><span class="r-stars">${starStr}</span></div>
+    <div class="r-date">${timeAgo(r.createdAt)}</div>
+    <p>${escapeHtml(r.review)}</p>
+   </article>`;
+  }).join('');
+ }
+
+ function loadReviews(){
+  fetch('/api/reviews').then(r=>r.json()).then(renderReviews).catch(()=>{
+   reviewList.innerHTML='<div class="review-empty glass">Gagal memuat ulasan. Coba refresh halaman.</div>';
+  });
+ }
+
+ function lockFormAsRated(){
+  usernameInput.disabled=true;
+  textInput.disabled=true;
+  stars.forEach(b=>b.disabled=true);
+  submitBtn.disabled=true;
+  submitBtn.textContent='Kamu sudah memberi ulasan';
+  showMsg('Terima kasih! Kamu sudah mengirim rating & ulasan (hanya bisa 1x per pengguna).','ok');
+ }
+
+ if(localStorage.getItem(RATED_KEY)==='1'){
+  lockFormAsRated();
+ }
+
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  const username=usernameInput.value.trim();
+  const review=textInput.value.trim();
+  if(!username||!review){
+   showMsg('Username dan ulasan wajib diisi.','err');
+   return;
+  }
+  submitBtn.disabled=true;
+  submitBtn.textContent='Mengirim...';
+  fetch('/api/reviews',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({clientId,username,rating:currentRating,review})
+  }).then(async r=>{
+   const body=await r.json();
+   if(!r.ok){throw new Error(body.error||'Gagal mengirim ulasan.')}
+   localStorage.setItem(RATED_KEY,'1');
+   lockFormAsRated();
+   loadReviews();
+  }).catch(err=>{
+   submitBtn.disabled=false;
+   submitBtn.textContent='Kirim Rating & Ulasan';
+   showMsg(err.message||'Terjadi kesalahan, coba lagi.','err');
+  });
+ });
+
+ paintPicker();
+ loadReviews();
+})();
+</script>
+</body>
+</html>
